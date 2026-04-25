@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-bento-bg: #0F172A;
+  --color-bento-card: #1E293B;
+  --color-bento-border: #334155;
+  --color-bento-text: #F1F5F9;
+  --color-bento-muted: #94A3B8;
+  --color-bento-accent: #38BDF8;
+  --color-bento-secondary: #818CF8;
+}
+
+@layer base {
+  body {
+    @apply bg-bento-bg text-bento-text font-sans selection:bg-bento-accent selection:text-bento-bg antialiased;
+  }
+}
+
+@layer utilities {
+  .bento-card {
+    @apply bg-bento-card border border-bento-border rounded-[32px] p-6 flex flex-col overflow-hidden transition-all duration-300;
+  }
+  
+  .tag {
+    @apply text-[10px] font-bold uppercase tracking-[1.5px] text-bento-muted mb-3;
+  }
+
+  .glitch-text {
+    position: relative;
+    text-shadow: 0.05em 0 0 rgba(56, 189, 248, 0.3),
+      -0.025em -0.05em 0 rgba(129, 140, 248, 0.3);
+  }
+}
